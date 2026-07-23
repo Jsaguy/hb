@@ -1,0 +1,414 @@
+-- LuWare Flick Script - Deobfuscated Source Code by iloveluau
+
+local state = {}
+
+                        HttpService = game:GetService("HttpService")
+        if not game:IsLoaded() then
+            game.Loaded:Wait()
+        end
+        pcall(function(...)
+            if not isfolder("LuWare") then
+                makefolder("LuWare")
+            end
+            if not isfolder("LuWare/configs") then
+                makefolder("LuWare/configs")
+            end
+            if not isfile("LuWare/configs/lastlogs.txt") then
+                writefile("LuWare/configs/lastlogs.txt", "")
+            end
+            writefile("LuWare/configs/lastlogs.txt", "")
+            
+        end)
+        addlog = function(param1_2, param2_2, ...)
+            if not isfile("LuWare/configs/lastlogs.txt") then
+                return
+            end
+            appendfile("LuWare/configs/lastlogs.txt", "[" .. os.date("%Y-%m-%d %H:%M:%S") .. "][" .. tostring(param2_2) .. "]: " .. tostring(param1_2) .. "\n")
+            
+        end
+        addlog("\\nNarwhals, Narwhals, swimming in the ocean!\nCausing a commotion because they are so awesome!\nNarwhals, Narwhals, swimming in the ocean!\nPretty big and pretty ~~wide~~ white\nThey'd beat a polar bear in a fight!\nLike and underwater unicorn!\nThey've got a kick-ass facial horn!\nThey're the Jedi of the sea!\nThey'll stop Cthulu eatin' ye!\nNarwhals, they are Narwhals! Narwhals!\nNarwhals, they are Narwhals! Narwhals!\n(Inventors of the shish kebab!)\nNarwhals, they are Narwhals! Narwhals!\n(Yeah, yeah, yeah!)\nNarwhals, they are Narwhals! Narwhals!\nNarwhals!\nNarwhals, Narwhals, swimming in the ocean!\nCausing a commotion 'cause they are so awesome!\nNarwhals, Narwhals, swimming in the ocean!\nCausing a commotion 'cause they are so awesome!\nNarwhals!\nThey're really really good!\nYou'll find them in the sea\nThey're never in the woods!\nNarwhals!\nYou know they're just so sweet!\nThey can stab you in the face with their long protruding teeth! Yeah!\nIt's a tooth\nA tooth, tooth baby!\nThey don't need a dentist\n'Cause they're washin' it daily!\nIt's a tooth!\nYou know it's the truth!\nYou don't need no more proof\n'Cause I'm telling you it's a tooth!", "UNX_LOADER")
+        Players = game:GetService("Players")
+        ReplicatedStorage = game:GetService("ReplicatedStorage")
+        RunService = game:GetService("RunService")
+        UserInputService = game:GetService("UserInputService")
+        Stats = game:GetService("Stats")
+        TweenService = game:GetService("TweenService")
+        Lighting = game:GetService("Lighting")
+        TeleportService = game:GetService("TeleportService")
+        Debris = game:GetService("Debris")
+        CoreGui = game:GetService("CoreGui")
+        LocalizationService = game:GetService("LocalizationService")
+        PathfindingService = game:GetService("PathfindingService")
+        LocalPlayer = Players.LocalPlayer
+        Camera = workspace.CurrentCamera
+        notifSoundId = "124951621656853"
+        IU = "LuWare/configs"
+        supportedGames = {
+            ["Deutsch"] = "de-de",
+            ["English"] = "en-us",
+            ["Español"] = "es-es",
+            ["Filipino"] = "fil-tg",
+            ["Français"] = "fr-fr",
+            ["Indonesia"] = "id-id",
+            ["Português"] = "pt-br",
+            ["Tiếng Việt"] = "vi",
+            ["Русский"] = "ru",
+            ["ไทย"] = "th-TH"
+        }
+        jU = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/fr-fr.json"
+        languagePacks = {
+            ["en-us"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/en-us.json",
+            ["es-es"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/es-es.json",
+            ["pt-br"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/pt-br.json",
+            ["ru"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/ru.json",
+            ["vi"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/vi.json",
+            ["fil-tg"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/fil-tg.json",
+            ["fr-fr"] = jU,
+            ["de-de"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/de-de.json",
+            ["id-id"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/id-id.json",
+            ["th-TH"] = "https://raw.githubusercontent.com/DoliScriptz/LuWare/refs/heads/main/lang/th-TH.json"
+        }
+        currentLang = "en-us"
+        if isfile("LuWare/configs/language_config.txt") then
+            yU = readfile("LuWare/configs/language_config.txt")
+            currentLang = yU:match("^%s*(.-)%s*$")
+
+            if not currentLang or not languagePacks[currentLang] then
+                currentLang = "en-us"
+            end
+        else
+            VU = {
+                pcall(function(...)
+                    return LocalizationService.RobloxLocaleId
+                end)
+            }
+            WU = pcall(function(...)
+                return LocalizationService.RobloxLocaleId
+            end)
+            UU = VU[2]
+            if WU then
+                yU = VU[2]
+            end
+
+            if WU then
+                UU = UU:lower()
+                oU = languagePacks[UU]
+                if oU then
+                    oU = yU
+                    currentLang = oU
+                else
+                    VU = {
+                        ["es"] = "es-es",
+                        ["pt"] = "pt-br",
+                        ["ru"] = "ru",
+                        ["vi"] = "vi",
+                        ["fil"] = "fil-tg",
+                        ["fr"] = "fr-fr",
+                        ["de"] = "de-de",
+                        ["id"] = "id-id",
+                        ["th"] = "th-TH"
+                    }
+                    jU = "R\"%ym"
+                    MU = UU:match("^(%a%a%-?%a*)")
+                    if MU then
+                        jU = VU[MU]
+                        if jU then
+            LU = languagePacks[({
+                ["es"] = "es-es",
+                ["pt"] = "pt-br",
+                ["ru"] = "ru",
+                ["vi"] = XU,
+                [dU] = aU,
+                [TU] = BU,
+                [mU] = fU,
+                [nU] = NU,
+                [bU] = EU
+            })[UU:match(v[R]["fr-fr"])]]
+                        end
+                        QU = jU
+                    end
+                    if MU then
+                        currentLang = VU[MU]
+                    end
+                end
+            end
+            writefile("LuWare/configs/language_config.txt", currentLang)
+            translationProxy = {}
+            configData = {}
+            local function parseConfig(param1_3, ...)
+                v1 = param1_3
+                v5 = v1:gsub("^[﻿]*", "")
+                v3 = v5:gsub("^%s+", "")
+                v5 = v3:gsub("%s+$", "")
+                v4 = {
+                    pcall(HttpService.JSONDecode, HttpService, v5)
+                }
+                G = v4[2]
+                if not pcall(HttpService.JSONDecode, HttpService, v5) or (type(G) ~= "table" or not next(G)) then
+                    addlog("JSON parse failed: " .. tostring(G), "UNX_JSONPARSER")
+                    return {}
+                end
+                addlog("JSON decoded successfully", "UNX_JSONPARSER")
+                return G
+            end
+            (function(...)
+                if isfile("LuWare/configs/lang_en-us.json") then
+                    configData = parseConfig(readfile("LuWare/configs/lang_en-us.json"))
+                else
+                    addlog("Downloading English (Default) from: " .. languagePacks["en-us"], "UNX_LANGMGR")
+                    v2 = {
+                        pcall(game.HttpGet, game, languagePacks["en-us"])
+                    }
+                    G = v2[2]
+                    if pcall(game.HttpGet, game, languagePacks["en-us"]) then
+                        writefile("LuWare/configs/lang_en-us.json", G)
+                        configData = parseConfig(G)
+                    else
+                        addlog("EN download FAILED?!, WTF?!: " .. tostring(G), "UNX_LANGMGR")
+                    end
+                    if currentLang ~= "en-us" then
+                        I = "LuWare/configs/lang_" .. currentLang .. ".json"
+                        v5 = isfile
+                        if v5(I) then
+            if next(parseConfig(readfile(I))) then
+                addlog("Loaded " .. currentLang .. " from cache B)", "UNX_LANGMGR")
+            end
+                        end
+                        if not false and languagePacks[currentLang] then
+            addlog("Wait... Downloading this: " .. currentLang .. " from: " .. languagePacks[currentLang], "UNX_LANGMGR")
+            v8 = {
+                pcall(game.HttpGet, game, languagePacks[currentLang])
+            }
+            d = v8[2]
+            if pcall(game.HttpGet, game, languagePacks[currentLang]) then
+                writefile("LuWare/configs/lang_" .. currentLang .. ".json", d)
+                parseConfig(d)
+            else
+                addlog(currentLang .. " download FAILED?!: " .. tostring(d), "UNX_LANGMGR")
+            end
+                        end
+                        v6 = v8[2]
+                        for O, v8 in pairs({}) do
+            translationProxy[O] = v8
+                        end
+                        addlog("Successfully applied " .. 0 .. " translations for " .. currentLang, "UNX_LANGMGR")
+                    end
+                    addlog("Language data loaded!", "UNX_LANGMGR")
+                    return
+                end
+            end)()
+            setmetatable(translationProxy, {
+                ["__index"] = function(param1_4, param2_4, ...)
+                    I = param2_4
+                    G = configData[I]
+                    if G then
+                        return G
+                    else
+                    end
+                end
+            })
+            function translate(param1_5, ...)
+                return translationProxy[param1_5]
+            end
+            addlog("Language stuff initialized!, Current Language Selected: " .. currentLang, "UNX_LANGMGR")
+            if not workspace:FindFirstChild("unx@instances") then
+                wU = Instance.new("Folder")
+                wU.Name = "unx@instances"
+                wU.Parent = workspace
+            end
+            wU = workspace:FindFirstChild("unx@instances")
+            LU = wU:FindFirstChild("unx@sfx")
+            if not LU then
+                LU = Instance.new("Sound")
+                LU.Name = "unx@sfx"
+                XU = LU:FindFirstChild("unx@instances")
+                LU.Parent = XU
+            end
+            LU.SoundId = "rbxassetid://" .. notifSoundId
+            LU.Volume = 1
+            local function jU(param1_6, ...)
+                v1 = param1_6
+                addlog("GAH! Cache not found, using HttpGet() method for" .. v1 .. "...", "UNX_LOADER")
+
+                return game:HttpGet(v1)
+            end
+            addlog("SafeGet thingy works", "UNX_LOADER")
+                        Library = loadstring(isfile(IU .. "/Library.lua") and readfile(IU .. "/Library.lua") or jU("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+            originalNotify = Library.Notify
+            Library.Notify = function(param1_7, ...)
+                task.spawn(function(...)
+                    v1 = v1:FindFirstChild("unx@instances") and v1:FindFirstChild("unx@sfx")
+                    if v1 then
+                        v1:Play()
+                    end
+                    
+                end)
+                return originalNotify(param1_7, ...)
+            end
+                        loadstring(isfile(IU .. "/ThemeManager.lua") and readfile(IU .. "/ThemeManager.lua") or jU("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua"))()
+            loadstring(isfile(IU .. "/SaveManager.lua") and readfile(IU .. "/SaveManager.lua") or jU("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua"))()
+            BindManager = loadstring(isfile(IU .. "/Bind.lua") and readfile(IU .. "/Bind.lua") or jU("https://apigetunx.vercel.app/Modules/v2/Bind.lua"))()
+            if not BindManager or (type(BindManager) ~= "table" or not BindManager.Lock) then
+                BindManager = loadstring(jU("https://apigetunx.vercel.app/Modules/v2/Bind.lua"))()
+            end
+            addlog("Other stuff modules work", "UNX_LOADER")
+            Maid = loadstring("local Maid = {}\nMaid.ClassName = \"Maid\"\nMaid.__index = Maid\nfunction Maid.new() return setmetatable({_tasks = {}, _destroyed = false}, Maid) end\nlocal function cleanupTask(task)\n\tif not task then return end\n\tlocal t = typeof(task)\n\tif t == \"RBXScriptConnection\" then task:Disconnect()\n\telseif t == \"Instance\" then task:Destroy()\n\telseif type(task) == \"function\" then task()\n\telseif type(task) == \"table\" then\n        if type(task.Destroy) == \"function\" then task:Destroy()\n        elseif type(task.Remove) == \"function\" then task:Remove() end\n    end\nend\nfunction Maid:Give(key, task)\n\tif self._destroyed then cleanupTask(task) return end\n\tif self._tasks[key] then cleanupTask(self._tasks[key]) end\n\tself._tasks[key] = task\n\treturn task\nend\nfunction Maid:GiveTask(task)\n\tif self._destroyed then cleanupTask(task) return end\n\ttable.insert(self._tasks, task)\n\treturn task\nend\nfunction Maid:DoCleaning()\n\tif self._destroyed then return end\n\tlocal tasks = self._tasks\n\tself._tasks = {}\n\tfor key, task in pairs(tasks) do cleanupTask(task) end\nend\nfunction Maid:Destroy()\n\tif self._destroyed then return end\n\tself._destroyed = true\n\tfor key, task in pairs(self._tasks) do cleanupTask(task) self._tasks[key] = nil end\nend\nreturn Maid\n")()
+            addlog("Maid works", "UNX_LOADER")
+            SignalClass = {}
+            SignalClass.__index = SignalClass
+            SignalClass.Tasks = {}
+            SignalClass.Maid = Maid.new()
+            SignalClass.Every = function(param1_8, param2_8, param3_8, ...)
+                R = {
+                    ["Type"] = "Every",
+                    ["Interval"] = param2_8,
+                    ["NextRun"] = os.clock(),
+                    ["Function"] = param3_8,
+                    ["Active"] = true
+                }
+                table.insert(param1_8.Tasks, R)
+                return R
+            end
+            SignalClass.After = function(param1_9, param2_9, param3_9, ...)
+                R = {
+                    ["Type"] = "After",
+                    ["NextRun"] = os.clock() + param2_9,
+                    ["Function"] = param3_9,
+                    ["Active"] = true
+                }
+                table.insert(param1_9.Tasks, R)
+                return R
+            end
+            SignalClass.Cancel = function(param1_10, param2_10, ...)
+                I = param2_10
+                if I then
+                    I.Active = false
+                end
+                
+            end
+            SignalClass.Start = function(param1_11, ...)
+                espObject = param1_11
+                v5 = espObject.Maid
+                I = RunService.Heartbeat
+                v5:GiveTask(I:Connect(function(...)
+                    os.clock()
+                    for I = #espObject.Tasks, 1, -1 do
+                        v2 = espObject.Tasks[I]
+                        if not v2 then
+            espObject.Tasks[I] = espObject.Tasks[#espObject.Tasks]
+            espObject.Tasks[#espObject.Tasks] = nil
+                        end
+                        if not v2.Active then
+            espObject.Tasks[I] = espObject.Tasks[#espObject.Tasks]
+            espObject.Tasks[#espObject.Tasks] = nil
+                        else
+            if v5() >= v2.NextRun then
+                j = {
+                pcall(v2.Function)
+                }
+                if not pcall(v2.Function) then
+                addlog(tostring(j[2]), "UNX_SCHEDULER_ERROR")
+                end
+                if v2.Type == "Every" and v2.Active then
+                v2.NextRun = v5() + v2.Interval
+                else
+                espObject.Tasks[I] = espObject.Tasks[#espObject.Tasks]
+                espObject.Tasks[#espObject.Tasks] = nil
+                end
+            end
+                        end
+                    end
+                    
+                end))
+                
+            end
+            SignalClass.Stop = function(param1_12, ...)
+                v1 = param1_12
+                v5 = v1.Maid
+                v5:DoCleaning()
+                v1.Tasks = {}
+                
+            end
+            SignalClass:Start()
+            addlog("Scheduler works", "UNX_LOADER")
+            fetch = function(param1_13, param2_13, ...)
+                httpUrl = param1_13
+                Q = {
+                    pcall(function(...)
+
+                        return game:HttpGet(httpUrl)
+                    end)
+                }
+                G = Q[2]
+                if not pcall(function(...)
+
+                    return game:HttpGet(httpUrl)
+                end) or (not G or G == "") then
+                    return param2_13
+                end
+                G = G:match("^%s*(.-)%s*$")
+                print(G)
+                v2 = {
+                    loadstring(G)
+                }
+                Q = loadstring(G)
+                if Q then
+                    d = {
+                        pcall(Q)
+                    }
+                    v7 = d[2]
+                    v2 = pcall(Q)
+                    if v2 then
+                    end
+                    G:match("v(%d+%.%d+%.%d+)")
+                    if v2 then
+                        return tostring(v7)
+                    end
+                end
+                return G
+            end
+            EU = identifyexecutor
+                        if EU then
+                setThreadIdentity = setthreadidentity or (set_thread_identity or (setthreadcontext or setidentity))
+                getThreadIdentity = getthreadidentity or (get_thread_identity or (getthreadcontext or getidentity))
+                sU = getrenv
+                if sU then
+                    xU = getrenv().require
+                end
+                safeRequire = sU or require
+                local function requireModule(param1_14, ...)
+                    setThreadIdentity(2)
+                    setThreadIdentity(getThreadIdentity())
+                    return safeRequire(param1_14)
+                end
+                uiOptions = Library.Options
+                uiToggles = Library.Toggles
+                Library.ForceCheckbox = true
+                Library.ShowToggleFrameInKeybinds = true
+                mainMaid = Maid.new()
+                playerMaids = {}
+                YU = getgenv().unxshared
+                playerList = {}
+                recentSpawns = {}
+                inLobby = false
+                rainbowSpeed = 10
+                tracerPosition = "Backwards"
+                defaultColor = Color3.new(1, 1, 1)
+                rM = mainMaid
+                JM = Players.PlayerAdded
+                rM:GiveTask(JM:Connect(function(param1_15, ...)
+                    v1 = param1_15
+                    if not table.find(playerList, v1) then
+                        table.insert(playerList, v1)
+                    end
+                    
+                end))
+                rM = mainMaid
+                JM = Players.PlayerRemoving
+                rM:GiveTask(JM:Connect(function(param1_16, ...)
+                    I = table.find(playerList, param1_16)
+                    if I then
+                        table.remove(playerList, I)
+                    end
+                    
+                en
